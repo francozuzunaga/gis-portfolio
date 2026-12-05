@@ -12,7 +12,8 @@ function archiveUrl(archiveName: string) {
   return `${downloadBase.replace(/\/$/, '')}/${archiveName}`;
 }
 
-function archiveNames(projectArchiveName: string | string[]) {
+function archiveNames(projectArchiveName?: string | string[]) {
+  if (!projectArchiveName) return [];
   return Array.isArray(projectArchiveName) ? projectArchiveName : [projectArchiveName];
 }
 
@@ -195,10 +196,12 @@ function App() {
               </ul>
 
               <div className="card-actions">
-                <a className="download-link" href={archiveUrl(archiveNames(project.archiveName)[0])}>
-                  <Download size={17} />
-                  Data
-                </a>
+                {project.archiveName && (
+                  <a className="download-link" href={archiveUrl(archiveNames(project.archiveName)[0])}>
+                    <Download size={17} />
+                    Data
+                  </a>
+                )}
                 <a className="details-link" href={`#${project.id}`}>
                   <ArrowUpRight size={16} />
                   Details
@@ -215,7 +218,7 @@ function App() {
           <h2>Data Access</h2>
         </div>
         <div className="download-table" role="table" aria-label="GIS source data downloads">
-          {projects.flatMap((project) =>
+          {projects.filter((project) => project.archiveName).flatMap((project) =>
             archiveNames(project.archiveName).map((archiveName, index) => (
               <div className="download-row" id={index === 0 ? project.id : undefined} role="row" key={`${project.id}-${archiveName}`}>
                 <div role="cell">

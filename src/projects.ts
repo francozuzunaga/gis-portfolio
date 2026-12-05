@@ -5,7 +5,7 @@ export type Project = {
   theme: string;
   summary: string;
   sourceFolder: string;
-  archiveName: string | string[];
+  archiveName?: string | string[];
   size: string;
   files: string[];
   formats: string[];
@@ -285,4 +285,30 @@ export const projects: Project[] = [
           caption: 'Included as a data-gathering example: greenspace records were collected, joined to county geography, and aggregated into park counts.',
         },
       },
+  {
+    id: 'brandon-estate',
+    title: 'Brandon Estate Accessibility and Public Realm Analysis',
+    place: 'Brandon Estate, Southwark, London',
+    theme: 'Accessibility and neighbourhood conditions',
+    summary: 'A spatial analysis of access, street connectivity, safety, building form, and local amenities to inform neighbourhood planning.',
+    sourceFolder: 'Brandon_Estate',
+    size: 'Project files available on request',
+    files: ['Accessibility maps', 'Street network analysis', 'Crime mapping', 'Building height and typology', 'Amenities mapping'],
+    formats: ['QGIS', 'PDF'],
+    qgisProjects: [],
+    highlights: ['Mapped pedestrian accessibility', 'Analysed street connectivity and safety', 'Mapped building form and local amenities'],
+  },
+  {
+    id: 'central-london-3d',
+    title: 'Central London 3D Building Map',
+    place: 'Central London',
+    theme: '3D urban morphology',
+    summary: 'A 3D spatial visualisation of approximately 265,000 buildings across central London, illustrating the scale and form of the city’s built environment.',
+    sourceFolder: 'Central_London_3D_Buildings',
+    size: 'Project files available on request',
+    files: ['3D building model', 'Aerial map visualisation'],
+    formats: ['3D GIS', 'Map'],
+    qgisProjects: [],
+    highlights: ['Modelled approximately 265,000 buildings', 'Visualised central London’s urban form', 'Prepared as a portfolio map'],
+  },
 ];
